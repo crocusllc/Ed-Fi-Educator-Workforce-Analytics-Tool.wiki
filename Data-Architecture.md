@@ -15,7 +15,7 @@ The Vacancy view feeds the EQ1 use case providing insights into all open positio
 | edfi.Descriptor | Used to get values for various descriptor codes |
 
 
-## Vacancy View Data Dictionary
+### Vacancy View Data Dictionary
 
 | Data Element | Definition | Ed-Fi Mapping | Logic/Notes |
 | :---- | :---- |  :---- |  :---- |
