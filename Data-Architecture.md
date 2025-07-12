@@ -1,4 +1,10 @@
-Main page for All Data documentation supporting Workforce Analytics Tool.
+Dashboards developed for the Workforce Analytics Tool are supported by several views built on top of an Ed-Fi data store.
+* Edfi_EW_VW_Vacancy.sql
+* Edfi_EW_VW_Staff.sql
+* Edfi_EW_VW_Student.sql
+* Edfi_EW_VW_StaffStudent.sql
+
+Each view is designed to supply required data to the dashboard with minimal additional PowerBI manipulation.  Because dashboards require time-series data to show trends over time, single Vacany and Staff records containing begin and end dates are transformed, using recursive SQL, into annual data sets.
 
 ## VACANCY VIEW
 The Vacancy view feeds the EQ1 use case providing insights into all open positions for a District and county.
