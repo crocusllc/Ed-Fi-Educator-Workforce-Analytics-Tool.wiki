@@ -1,14 +1,13 @@
 Dashboards developed for the Workforce Analytics Tool are supported by several views built on top of an Ed-Fi data store.
-* Edfi_EW_VW_Vacancy.sql
-* Edfi_EW_VW_Staff.sql
-* Edfi_EW_VW_Student.sql
-* Edfi_EW_VW_StaffStudent.sql
+* [Edfi_EW_VW_Vacancy.sql](https://github.com/crocusllc/Ed-Fi-Educator-Workforce-Analytics-Tool/blob/main/views/Edfi_EW_VW_Vacancy.sql)
+* [Edfi_EW_VW_Staff.sql](https://github.com/crocusllc/Ed-Fi-Educator-Workforce-Analytics-Tool/blob/main/views/Edfi_EW_VW_Staff.sql)
+* [Edfi_EW_VW_Student.sql](https://github.com/crocusllc/Ed-Fi-Educator-Workforce-Analytics-Tool/blob/main/views/Edfi_EW_VW_Student.sql)
+* [Edfi_EW_VW_StudentStaff_Ethnic.sql](https://github.com/crocusllc/Ed-Fi-Educator-Workforce-Analytics-Tool/blob/main/views/Edfi_EW_VW_StudentStaff_Ethnic.sql)
 
 Each view is designed to supply required data to the dashboard with minimal additional PowerBI manipulation.  Because dashboards require time-series data to show trends over time, single Vacany and Staff records containing begin and end dates are transformed, using recursive SQL, into annual data sets.
 
 ## VACANCY VIEW
 The Vacancy view feeds the EQ1 use case providing insights into all open positions for a District and county.
-[Link to View](https://github.com/crocusllc/Ed-Fi-Educator-Workforce-Analytics-Tool/blob/main/views/Edfi_EW_VW_Vacancy.sql)
 
 ### Source Tables
 | Table | Purpose |
@@ -41,3 +40,56 @@ The Vacancy view feeds the EQ1 use case providing insights into all open positio
 | InitialSessionName | Name of the Session of DatePosted | [edfi].[OpenStaffPosition] | Assigns vacancy to one of four Seasons (Fall, Winter, Spring, Summer), hardcoded by month.  **Pending discussion of whether to use School Session instead.** |
 | InitialSessionOrder | Order of the Session of DatePosted | [edfi].[OpenStaffPosition] |  Same as above, but used to define order of seasons. |
 | LastRefreshed |  Most Recent Update date | [edfi].[OpenStaffPosition] | Uses Last Modified field |
+
+
+## STAFF VIEW
+The Staff view feeds the EQ2 and EQ3 use cases
+
+## Source Tables
+
+| Table | Purpose |
+| :---- | :---- |
+| edfi.StaffEducationOrganizationAssignmentAssociation | Base table for All staff EdOrg Associations |
+| edfi.Staff | Base table for staff details |
+| edfi.School | Used to associate Schools to districts |
+| edfi.StaffRace | Used to get Staff Race |
+| edfi.EducationOrganization | Used for EdOrg Details |
+| SchoolCategory | Use to get school category info |
+| StaffSchoolAssociationAcademicSubject | Used to get Academic subject of staff assignment |
+| StaffCredential | Used to get association between staff and credential |
+| Credential | Base Credentials table |
+| StaffEducationOrganizationEmploymentAssociationExtension | Used to get Tenure track flag, as outlined in requirements.  **Remove if final decision is to not use Tenure Track flag to indicate Near Retirement.** |
+| EducationOrganizationAddress | Used to get Lat/Log for edorgs |
+| edfi.Descriptor | Used to get values for various descriptor codes |
+
+## Data Elements
+
+| Data Element | Definition | | |
+| :---- | :---- | :---- | :---- |
+| TeacherID | Staff ID from StaffEducationOrganizationAssignmentAssociation |
+| SchoolYear | Calculated recursive value that populates a row for each year between begin data and end date |
+| RetainedSchoolYear | Calculated recursive value that populates a row for each year between begin data and end date, incremented by one year.  **Pending retention logic review.** |
+| RetainedSchoolYearStart | Calculated recursive value that populates a row for each year between begin data and end date, incremented by one year.  **Pending retention logic review.** |
+| BeginDate | Staff Assignment begin date from StaffEducationOrganizationAssignmentAssociation |
+| EducationOrganizationId | Associated EdOrg from StaffEducationOrganizationAssignmentAssociation |
+| EndDate | Staff Assignment end date from StaffEducationOrganizationAssignmentAssociation |
+| nonRetentionYear | Calculated field based on staff end date.  **Remove if not needed.  Pending retention logic review** |
+| StaffAssignmentType | Staff Assignment classification from StaffEducationOrganizationAssignmentAssociation |
+| AssignmentSubjectCategory | Stubject that staff is assigned to from StaffSchoolAssociationAcademicSubject table |
+| CredentialType | Staff Credential Type from Credential=\>StaffCredential table |
+| Campus | School Name from EdOrd Table |
+| SchoolId | School ID from EdOrd table |
+| SchoolLat | School latitude from LEA Address Table |
+| SchoolLong | School longitude from LEA Address Table |
+| SchoolSegment | School Segment (e.g. High School) fromSchool Category table |
+| District | District Name from EdOrd Table |
+| LEAId | LEA ID from EdOrd table |
+| LeaLat | District latitude from LEA Address Table |
+| LeaLong | District longitude from LEA Address Table |
+| RaceEthnic | Staff Race/Ethnicity from StaffRace table |
+| FirstName | From Staff Table. Included for testing,but consider removing |
+| LastSurname | From Staff Table. Included for testing,but consider removing |
+| YearsOfPriorTeachingExperience | From Staff Table |
+| BirthDate | Staff Birthdate, needed to calculate Near Retirement |
+| TenureStatus | If Staff age \>= to 56, then “Near Retirement”; If First year teacher, then “New Hire”. (See Data Issues) |
+
