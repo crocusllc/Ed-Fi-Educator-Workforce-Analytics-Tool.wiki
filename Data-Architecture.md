@@ -64,9 +64,9 @@ The Staff view feeds the EQ2 and EQ3 use cases
 
 ## Data Elements
 
-| Data Element | Definition | | |
+| Data Element | Definition | Ed-Fi Mapping | Logic/Notes |
 | :---- | :---- | :---- | :---- |
-| TeacherID | Staff ID from StaffEducationOrganizationAssignmentAssociation |
+| TeacherID | Staff ID  | [edfi].[StaffEducationOrganizationAssignmentAssociation] |  none |
 | SchoolYear | Calculated recursive value that populates a row for each year between begin data and end date |
 | RetainedSchoolYear | Calculated recursive value that populates a row for each year between begin data and end date, incremented by one year.  **Pending retention logic review.** |
 | RetainedSchoolYearStart | Calculated recursive value that populates a row for each year between begin data and end date, incremented by one year.  **Pending retention logic review.** |
