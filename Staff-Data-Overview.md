@@ -14,7 +14,6 @@ The Staff view feeds the EQ2 and EQ3 use cases
 | StaffSchoolAssociationAcademicSubject | Used to get Academic subject of staff assignment |
 | StaffCredential | Used to get association between staff and credential |
 | Credential | Base Credentials table |
-| StaffEducationOrganizationEmploymentAssociationExtension | Used to get Tenure track flag, as outlined in requirements.  **Remove if final decision is to not use Tenure Track flag to indicate Near Retirement.** |
 | EducationOrganizationAddress | Used to get Lat/Log for edorgs |
 | edfi.Descriptor | Used to get values for various descriptor codes |
 
