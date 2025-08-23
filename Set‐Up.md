@@ -10,14 +10,14 @@
 3. Use it to open the previously downloaded .pbix file.
 
 ## Connecting to Data
-1. On the Home Ribbon Tab, select "Get Data", then Select "SQL Server"
-![Get Data](https://drive.google.com/uc?export=view&id=1Gx8luM5_GGDLjGR7IOrF7KHWDbhLJyCI)
-2. Server:  "18.216.117.180", Database:  "EdFi_Ods_Populated_Template"
-![Enter Details](https://drive.google.com/uc?export=view&id=1Cw4fjwk-9G33LeKefYfbpHR6PcFIcqi6)
-3. For Data Connectivity mode, select "Import"
-4. When prompted, enter the username and password given to you by crocus.
-5. Finally, select the following views from the list of data entities:  Staff, Student, Vacancy.
-![Select Views](https://drive.google.com/uc?export=view&id=17_a2MeY7wxGX4CWFygXh3SxD3_X7by2b)
+1. When you first open the workbook, charts will not render because you are not connected to the data source.  You should be automatically prompted to enter the data credentials.  (If not, click "Refresh Data")
+2. Select Database in the left tab, then enter the username and password provided by Crocus.
+![Get Data](https://drive.google.com/uc?export=view&id=1VKWVsePCixsCDZFW6AvOKnbT4sV47xA1)
+3. If you are prompted to allow unencrypted data connection, do so by clicking "OK".
+![Get Data](https://drive.google.com/uc?export=view&id=1yCot19cEo71V1NnyebWudi3IlLuy_JyG)
+
+Once connected, all charts will automatically render.
+
 
 ## Troubleshooting
 1. If setup does not work, reach out to your Crocus contact for support.
