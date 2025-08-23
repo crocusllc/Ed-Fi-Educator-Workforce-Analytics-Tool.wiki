@@ -11,13 +11,13 @@
 
 ## Connecting to Data
 1. On the Home Ribbon Tab, select "Get Data", then Select "SQL Server"
-![Get Data](https://drive.google.com/file/d/1Gx8luM5_GGDLjGR7IOrF7KHWDbhLJyCI/view)
+![Get Data](https://drive.google.com/uc?export=view&id=1Gx8luM5_GGDLjGR7IOrF7KHWDbhLJyCI)
 2. Server:  "18.216.117.180", Database:  "EdFi_Ods_Populated_Template"
-![Enter Details](https://drive.google.com/file/d/1Cw4fjwk-9G33LeKefYfbpHR6PcFIcqi6/view?usp=drive_link)
+![Enter Details](https://drive.google.com/uc?export=view&id=1Cw4fjwk-9G33LeKefYfbpHR6PcFIcqi6)
 3. For Data Connectivity mode, select "Import"
 4. When prompted, enter the username and password given to you by crocus.
 5. Finally, select the following views from the list of data entities:  Staff, Student, Vacancy.
-![Select Views](https://drive.google.com/file/d/17_a2MeY7wxGX4CWFygXh3SxD3_X7by2b/view?usp=drive_link)
+![Select Views](https://drive.google.com/uc?export=view&id=17_a2MeY7wxGX4CWFygXh3SxD3_X7by2b)
 
 ## Troubleshooting
 1. If setup does not work, reach out to your Crocus contact for support.
