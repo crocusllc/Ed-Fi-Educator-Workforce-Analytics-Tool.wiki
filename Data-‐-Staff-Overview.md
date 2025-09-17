@@ -6,6 +6,8 @@ The Staff view feeds the EQ2 and EQ3 use cases
 ##Prerequisites for ed-fi model
 what does district need to have in place to make this work. Specific requirements.
 
+Include decisions from Gap Review
+
 ## Source Tables
 
 | Table | Purpose |
