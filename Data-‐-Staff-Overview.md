@@ -1,6 +1,11 @@
 ## STAFF VIEW
 The Staff view feeds the EQ2 and EQ3 use cases
 
+<flesh out this paragraph>
+
+##Prerequisites for ed-fi model
+what does district need to have in place to make this work. Specific requirements.
+
 ## Source Tables
 
 | Table | Purpose |
