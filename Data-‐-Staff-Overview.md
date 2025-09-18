@@ -4,12 +4,12 @@ The Staff view feeds the EQ2 and EQ3 use cases. Essential Question 2 asks:  Are 
 ### Prerequisits for Ed-Fi Model
 Both of these essential questions have at their heart staff and staff-school association data.  The edfi.Staff table is the base table for staff with supporting staff characteristics, such as name, DoB and Years of experience.  DoB may be considered sensitive identifying information, but is needed for these dashboards as it is used to calculate the "Near Retirement" flag.  The association between staff and schools must be loaded into the edfi.StaffEducationOrganizationAssignmentAssociation table.  Note that in Ed-Fi, this base association is not presumed to be with Schools, as staff can be assigned to other types of educational organizations, such as districts.  Because of this, it is imperative that the edfi.Schools table be populated with school district associations in order to supply needed school information.
 
-Special Considerations
+**Special Considerations**
 * Both StaffUniqueId and StaffUSI are present in Ed-Fi tables.  StaffUSI should be used for the unique staff identifier across tables.
 * The Near Retirement flag is not taken directly from loaded data but is calculated based on staff age in a given academic year using the edfi.Staff.DoB field. It is thrown when staff is at or above age 56.
 * The New Hire flag is thrown in the academic year for which a staff is first assigned to an educational organization.
 * Regardless of the amount of historical staff data that is loaded, views will limit data displayed to 10 years.
-
+* Because historical school year session data may not always be available in district data sets, school years are treated as starting in August.
 
 The tables below provide details about what data needs to be loaded into the ed-fi ods. 
 
