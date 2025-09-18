@@ -1,6 +1,12 @@
 ## Student VIEW
 The Student view is used in the EQ 3 Dashboards.  Student data is used in just a single chart to compare Student Race/Ethnicity breakdown to staff breakdown.
 
+
+## Prerequisites for ed-fi model
+what does district need to have in place to make this work. Specific requirements.
+
+Include decisions from Gap Review
+
 ## Source Tables
 
 | Table | Purpose |
