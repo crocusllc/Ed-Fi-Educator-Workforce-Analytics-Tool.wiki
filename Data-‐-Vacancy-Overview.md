@@ -1,6 +1,11 @@
 ## VACANCY VIEW
 The Vacancy view feeds the EQ1 use case providing insights into all open positions for a District and county.
 
+##Prerequisites for ed-fi model
+what does district need to have in place to make this work. Specific requirements.
+
+Include decisions from Gap Review
+
 ### Source Tables
 | Table | Purpose |
 | :---- | :---- |
