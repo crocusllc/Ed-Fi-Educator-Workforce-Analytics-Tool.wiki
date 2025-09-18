@@ -20,7 +20,7 @@ The tables below provide details about what data needs to be loaded into the ed-
 | edfi.StaffEducationOrganizationAssignmentAssociation | Base table for All staff EdOrg Associations |
 | edfi.Staff | Base table for staff details |
 | edfi.School | Used to associate Schools to districts |
-| edfi.StaffRace | Used to get Staff Race |
+| edfi.StaffRace | Used to get Staff Race.  Staff with more than one race should be loaded into this table for each associated race and will be displayed as Multiracial in the dashboards |
 | edfi.EducationOrganization | Used for EdOrg Details |
 | SchoolCategory | Use to get school category info |
 | StaffSchoolAssociationAcademicSubject | Used to get Academic subject of staff assignment |
