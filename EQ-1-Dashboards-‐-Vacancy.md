@@ -1,4 +1,4 @@
-### Current Vacancies - Couty View
+### Current Vacancies - County View
 This page provides a view into all vacancies in the county broken down by district, as well as by Assignment Category.
 
 It provides insight into how vacancies vary by district.
