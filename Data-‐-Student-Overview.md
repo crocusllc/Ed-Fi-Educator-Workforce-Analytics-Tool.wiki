@@ -14,7 +14,7 @@ Include decisions from Gap Review
 | [edfi].[Student]| Base table for student details |
 | [edfi].[School] | Used to associate Schools to districts |
 | [edfi].[EducationOrganization] | Used for EdOrg Details |
-| [edfi].[StudentEducationOrganizationAssociationRace] | Used to get Student Race |
+| [edfi].[StudentEducationOrganizationAssociationRace] | Used to get Student Race.  A student race association should be loaded into this table for each race with which they are associated. |
 | [edfi].[Descriptor] | Used to get values for various descriptor codes |
 
 ## Data Elements
@@ -31,4 +31,4 @@ Include decisions from Gap Review
 | SchoolId | ID of assigned School | [edfi].[EducationOrganization] | none |
 | District |  Name of assigned district | [edfi].[EducationOrganization] | none |
 | LEAId |  Id of assigned district | [edfi].[EducationOrganization] | none |
-| RaceEthnic | Race of Assigned Student | [edfi].[StudentEducationOrganizationAssociationRace] | *Need to Handle multiple races* |
+| RaceEthnic | Race of Assigned Student | [edfi].[StudentEducationOrganizationAssociationRace] | Students with more than one race will be categorized as Multiracial |
