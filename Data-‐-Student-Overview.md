@@ -1,9 +1,8 @@
 ## Student VIEW
-The Student view is used in the EQ 3 Dashboards.  Student data is used in just a single chart to compare Student Race/Ethnicity breakdown to staff breakdown.
+The Student view is used to support the EQ 3 Dashboard.  Essential Question 3 states:  How do educator (including newly hired) counts and characteristics vary across districts/campuses?.  In EQ 3, student data is used in just a single chart to compare Student Race/Ethnicity breakdown to staff breakdown.
 
-
-## Prerequisites for ed-fi model
-what does district need to have in place to make this work. Specific requirements.
+### Prerequisites for ed-fi model
+The core data needed to support the insights provided in the dashboard are Student, Students association with schools and of course Student Race.  Student data should be loaded into the edfi.Student table.  Race information should be loaded into edfi.StudentEducationOrganizationAssociationRace.  Note that students with multiple races are expected to have each race loaded as a separate row into this table.  These students will be categorized as Multiracial in the view.  Student association with schools is needed for geographic breakdown and should be loaded into the edfi.StudentSchoolAssociation table.
 
 Include decisions from Gap Review
 
