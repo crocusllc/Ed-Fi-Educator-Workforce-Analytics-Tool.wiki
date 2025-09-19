@@ -6,7 +6,7 @@ The core data needed to answer this question comes form a list of vacancies load
 
 Supplemental data, allowing for additional insights through filtering include the academic subject associated each vacancy - loaded into **edfi.OpenStaffPositionAcademicSubject** and the category of the school posting the vacancy  - stored in  **edfi.SchoolCategory**.
 
-Further, you must ensure that all discrptor values used by your district are loaded into the **edfi.Descriptor** table.
+Further, you must ensure that all descriptor values used by your district are loaded into the **edfi.Descriptor** table.
 
 ### Source Tables
 | Table | Purpose |
