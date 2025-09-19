@@ -1,4 +1,4 @@
-## Student VIEW
+## Student View
 The Student view is used to support the EQ 3 Dashboard.  Essential Question 3 states:  *How do educator (including newly hired) counts and characteristics vary across districts/campuses?*.  In EQ 3, student data is used in just a single chart to compare Student Race/Ethnicity breakdown to staff breakdown.
 
 ### Prerequisites for ed-fi model
