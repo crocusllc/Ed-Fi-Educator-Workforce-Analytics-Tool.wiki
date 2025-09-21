@@ -8,7 +8,7 @@ Further, you must ensure that all descriptor values used by your district are lo
 
 **Special Considerations**
 * Both StaffUniqueId and StaffUSI are present in Ed-Fi tables.  StaffUSI should be used for the unique staff identifier across tables.
-* The Near Retirement flag is not taken directly from loaded data but is calculated based on staff age in a given academic year using the edfi.Staff.DoB field. It is thrown when staff is at or above age 56.
+* The Near Retirement flag is not taken directly from loaded data but is calculated based on staff age in a given academic year using the edfi.Staff.DateofBirth field. It is thrown when staff is at or above age 56.
 * The New Hire flag is thrown in the academic year for which a staff is first assigned to an educational organization.
 * Regardless of the amount of historical staff data that is loaded, views will limit data displayed to 10 years.
 * Because historical school year session data may not always be available in district data sets, school years are treated as starting in August.
