@@ -1,4 +1,4 @@
-## VACANCY VIEW
+## Vacancy View
 The Vacancy view feeds the EQ1 use case providing insights into all open positions for a district and county.  Essential Question 1 states:  *How do educator vacancies vary across our district/county?*
 
 ### Prerequisites for ed-fi model
