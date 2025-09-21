@@ -19,17 +19,17 @@ The tables below provide details about what data needs to be loaded into the ed-
 
 | Table | Purpose |
 | :---- | :---- |
-| edfi.StaffEducationOrganizationAssignmentAssociation | Base table for All staff EdOrg Associations |
-| edfi.Staff | Base table for staff details |
-| edfi.School | Used to associate Schools to districts |
-| edfi.StaffRace | Used to get Staff Race.  Staff with more than one race should be loaded into this table for each associated race and will be displayed as Multiracial in the dashboards |
-| edfi.EducationOrganization | Used for EdOrg Details |
-| SchoolCategory | Use to get school category info |
-| StaffSchoolAssociationAcademicSubject | Used to get Academic subject of staff assignment |
-| StaffCredential | Used to get association between staff and credential |
-| Credential | Base Credentials table |
-| EducationOrganizationAddress | Used to get Lat/Log for edorgs |
-| edfi.Descriptor | Used to get values for various descriptor codes |
+| [edfi].[StaffEducationOrganizationAssignmentAssociation] | Base table for All staff EdOrg Associations |
+| [edfi].[Staff] | Base table for staff details |
+| [edfi].[School] | Used to associate Schools to districts |
+| [edfi].[StaffRace] | Used to get Staff Race.  Staff with more than one race should be loaded into this table for each associated race and will be displayed as Multiracial in the dashboards |
+| [edfi].[EducationOrganization] | Used for EdOrg Details |
+| [SchoolCategory] | Use to get school category info |
+| [StaffSchoolAssociationAcademicSubject] | Used to get Academic subject of staff assignment |
+| [StaffCredential] | Used to get association between staff and credential |
+| [Credential] | Base Credentials table |
+| [EducationOrganizationAddress] | Used to get Lat/Log for edorgs |
+| [edfi].[Descriptor] | Used to get values for various descriptor codes |
 
 ## Data Elements
 
