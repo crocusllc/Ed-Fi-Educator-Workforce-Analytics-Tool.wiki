@@ -4,19 +4,19 @@ The Vacancy view feeds the EQ1 use case providing insights into all open positio
 ### Prerequisites for ed-fi model
 The core data needed to answer this question comes form a list of vacancies loaded into the **edfi.OpenStaffPosition** table.  The view requires that an open staff position contains both a date posted and a date posting removed field.  The position closing date is needed in order to include a comprehensive depiction of historical vacancy data.  
 
-Supplemental data, allowing for additional insights through filtering include the academic subject associated each vacancy - loaded into **edfi.OpenStaffPositionAcademicSubject** and the category of the school posting the vacancy  - stored in  **edfi.SchoolCategory**.
+Supplemental data, allowing for additional insights through on-dashboard filtering, include the academic subject associated each vacancy - loaded into **edfi.OpenStaffPositionAcademicSubject** and the category of the school posting the vacancy  - stored in  **edfi.SchoolCategory**.
 
 Further, you must ensure that all descriptor values used by your district are loaded into the **edfi.Descriptor** table.
 
 ### Source Tables
 | Table | Purpose |
 | :---- | :---- |
-| edfi.OpenStaffPosition | Base table for all Vacancies |
-| edfi.EducationOrganization | Provides name and characteristics of school and district |
-| edfi.School  | Provides lookup for School-District Association |
-| edfi.SchoolCategory | Provides School Category (e.g. High School) |
-| edfi.OpenStaffPositionAcademicSubject | Provides academic subject of the associated open position |
-| edfi.Descriptor | Used to get values for various descriptor codes |
+| [edfi].[OpenStaffPosition] | Base table for all Vacancies |
+| [edfi].[EducationOrganization] | Provides name and characteristics of school and district |
+| [edfi].[School]  | Provides lookup for School-District Association |
+| [edfi].[SchoolCategory] | Provides School Category (e.g. High School) |
+| [edfi].[OpenStaffPositionAcademicSubject] | Provides academic subject of the associated open position |
+| [edfi].[Descriptor] | Used to get values for various descriptor codes |
 
 
 ### Vacancy View Data Dictionary
