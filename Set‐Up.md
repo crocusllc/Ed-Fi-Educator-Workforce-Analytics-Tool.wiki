@@ -9,6 +9,8 @@
 2. Install the program on your local machine.
 3. Use it to open the previously downloaded .pbix file.
 
+## Add Instructions for Partner to set things up
+
 ## Connecting to Data
 1. When you first open the workbook, charts will not render because you are not connected to the data source.  You should be automatically prompted to enter the data credentials.  (If not, click "Refresh Data")
 2. Select Database in the left tab, then enter the username and password provided by Crocus.
