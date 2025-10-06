@@ -1,4 +1,4 @@
-## STAFF VIEW
+## Staff VIEW
 The Staff view feeds the EQ2 and EQ3 use cases. Essential Question 2 asks:  Are there assignments of educators that are connected to higher retention?  Essential Question 3 asks:  *How do educator (including newly hired) counts and characteristics vary across campuses/districts?*
 
 ### Prerequisites for Ed-Fi Model
