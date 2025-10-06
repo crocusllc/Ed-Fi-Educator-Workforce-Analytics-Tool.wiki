@@ -1,7 +1,7 @@
 ## STAFF VIEW
 The Staff view feeds the EQ2 and EQ3 use cases. Essential Question 2 asks:  Are there assignments of educators that are connected to higher retention?  Essential Question 3 asks:  *How do educator (including newly hired) counts and characteristics vary across campuses/districts?*
 
-### Prerequisits for Ed-Fi Model
+### Prerequisites for Ed-Fi Model
 Both of these essential questions have at their heart staff and staff-school association data.  The **edfi.Staff** table is the base table for staff with supporting staff characteristics, such as name, Date of Birth and Years of Experience.  Date of Birth may be considered sensitive identifying information, but is needed for these dashboards as it is used to calculate the "Near Retirement" flag.  The association between staff and schools must be loaded into the **edfi.StaffEducationOrganizationAssignmentAssociation** table.  Note that in Ed-Fi, this base association is not presumed to be with Schools, as staff can be assigned to other types of educational organizations, such as districts.  Because of this, it is imperative that the **edfi.Schools** table be populated with school district associations in order to supply needed school information.
 
 Further, you must ensure that all descriptor values used by your district are loaded into the **edfi.Descriptor** table.
@@ -13,7 +13,7 @@ Further, you must ensure that all descriptor values used by your district are lo
 * Regardless of the amount of historical staff data that is loaded, views will limit data displayed to 10 years.
 * Because historical school year session data may not always be available in district data sets, school years are treated as starting in August.
 
-The tables below provide details about what data needs to be loaded into the ed-fi ods. 
+The tables below provide details about what data needs to be loaded into the Ed-Fi ODS. 
 
 ## Source Tables
 
