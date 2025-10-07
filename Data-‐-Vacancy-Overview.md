@@ -2,7 +2,7 @@
 The Vacancy view feeds the EQ1 use case providing insights into all open positions for a district and county.  Essential Question 1 states:  *How do educator vacancies vary across our district/county?*
 
 ### Prerequisites for ed-fi model
-The core data needed to answer this question comes form a list of vacancies loaded into the **edfi.OpenStaffPosition** table.  The view requires that an open staff position contains both a date posted and a date posting removed field.  The position closing date is needed in order to include a comprehensive depiction of historical vacancy data.  
+The core data needed to answer this question comes from a list of vacancies loaded into the **edfi.OpenStaffPosition** table.  The view requires that an open staff position contains both a date posted and a date posting removed field.  The position closing date is needed in order to include a comprehensive depiction of historical vacancy data.  
 
 Supplemental data, allowing for additional insights through on-dashboard filtering, include the academic subject associated each vacancy - loaded into **edfi.OpenStaffPositionAcademicSubject** and the category of the school posting the vacancy  - stored in  **edfi.SchoolCategory**.
 
