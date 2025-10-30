@@ -1,9 +1,12 @@
-### Power BI License Sharing and Usage
+### **Power BI License Sharing and Usage**
 
-Below is a generic summary of Microsoft's Power BI licensing models.  Each one comes with pros and cons related to dashboard sharing.  This content is intended to provide helpful guidance in a District's decision making on how to publish and distribute Educator Workforce dashboards.  Recommendations on which licensing model to choose will be specific to circumstances at each District or County and are not provided here.
+***Below is a generic summary of Microsoft's Power BI licensing models. It is intended to provide general guidance and may become outdated in the future. Each implementing agency should contact PowerBI directly in order to identify the correct licensing fit.***
+
+
+Each licensing model comes with pros and cons related to dashboard sharing.  This content is intended to provide helpful guidance in a District's decision making on how to publish and distribute Educator Workforce dashboards.  Recommendations on which licensing model to choose will be specific to circumstances at each District or County and are not provided here.
 
 | License Type | Description | Sharing Within Your Org | Sharing Outside of Your Org | Educator Workforce Implications |
-| :--- | :--- | :--- | :--- | :--- |
+| :---- | :---- | :---- | :---- | :---- |
 | **Power BI Free** | Intended for individual use and learning. Users can create reports in their personal "My Workspace" but cannot publish to shared workspaces. | Cannot share content. Can only view content if it is hosted in a Premium or Fabric (F64+) capacity. | Cannot share content. Can only view content if it is hosted in a Premium or Fabric (F64+) capacity. | No one other than you can see the dashboard you have made. |
 | **Power BI Pro** | This is the standard license for developers and frequent collaborators who need to publish, share, and analyze ad-hoc reports with other licensed users. | The creator and **all viewers** must have a Pro license to collaborate and view content in a shared workspace. | The creator and **all external viewers** must have a Pro license. External users are added as B2B guests to your Azure Active Directory. | Without a sophisticated Azure Active Directory set up, only other members of your organization who also have Pro License can see your dashboard when you give them the right permission. |
 | **Premium Per User (PPU)** | A cost-effective way to access Premium features (e.g., larger models, AI features, deployment pipelines) without purchasing a full capacity. | The creator and **all viewers** must have a PPU license. Pro users cannot view PPU content. | The creator and **all external viewers** must have a PPU license. | All PPU license holders within your organization can access the dashboard. Those outside the organization will need to be added as an Entra B2B Guest so that they can be granted a guest account to your organization or otherwise cannot view the dashboard. |
@@ -13,9 +16,10 @@ Below is a generic summary of Microsoft's Power BI licensing models.  Each one c
 
 **Further Reading**
 
-* [Microsoft License Documentation](https://learn.microsoft.com/en-us/power-bi/consumer/end-user-features)
-* [What is PowerBI Premium](https://learn.microsoft.com/en-us/power-bi/enterprise/service-premium-what-is)
-* [Microsoft Fabric licenses](https://learn.microsoft.com/en-us/fabric/enterprise/licenses)
-* [How to Distribute PowerBI Content to External Users](https://learn.microsoft.com/en-us/power-bi/enterprise/service-admin-azure-ad-b2b)
+* [Microsoft License Documentation](https://learn.microsoft.com/en-us/power-bi/consumer/end-user-features)  
+* [What is PowerBI Premium](https://learn.microsoft.com/en-us/power-bi/enterprise/service-premium-what-is)  
+* [Microsoft Fabric licenses](https://learn.microsoft.com/en-us/fabric/enterprise/licenses)  
+* [How to Distribute PowerBI Content to External Users](https://learn.microsoft.com/en-us/power-bi/enterprise/service-admin-azure-ad-b2b)  
 * [Overview of Embedded Analytics](https://learn.microsoft.com/en-us/power-bi/developer/embedded/embedded-analytics-power-bi)
+
 
