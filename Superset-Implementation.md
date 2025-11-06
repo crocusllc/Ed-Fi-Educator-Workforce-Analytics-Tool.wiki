@@ -9,6 +9,7 @@ _Apache Superset is an open source Business Intelligence tool that allows instit
 
 ## Loading Dashboard
 
+## Platform Limitations
 
 
 
