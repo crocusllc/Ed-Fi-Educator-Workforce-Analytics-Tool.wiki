@@ -7,6 +7,6 @@ Dashboards developed for the Workforce Analytics Tool are supported by several v
 Each view is designed to provide the necessary data to the dashboard with minimal additional transformations in Power BI. Because dashboards rely on time-series data to display trends over time, individual vacancy and staff records—containing begin and end dates—are transformed into annual datasets using cross joins. The diagram below shows where data is transformed prior to being visualized in the dashboards.
 
 
-![Data Architecture](https://drive.google.com/file/d/1kJtxAZHbjyW36smU3tN1ad6nSwJ7sfzi/view?usp=sharing)
+![Data Architecture](https://drive.google.com/uc?export=view&id=1kJtxAZHbjyW36smU3tN1ad6nSwJ7sfzi)
 
 
