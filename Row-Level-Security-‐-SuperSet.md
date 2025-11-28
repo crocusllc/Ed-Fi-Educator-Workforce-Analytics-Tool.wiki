@@ -12,17 +12,21 @@ FEATURE_FLAGS = {
     "ROW_LEVEL_SECURITY": True
 }
 ~~~
-## Step 2:  Define Row Level Security through the SuperSet Settings editor.
+## Step 2:  Create New Roles as required for Dashboards
 For the EW Dashboards, there are two basic roles envision.  County - can see all data, and District - can only see data for their district.  Row level security will only apply to the District role.  
 Instructions:
 1. Go to Settings -> List Roles, add a new role called District.
+2. Add all permissions required for basic usage.
 2. Go to Settings -> List Users, ensure that all district level users are added to only this role.  
-3. Go to Settings -> Row Level Security.
-4. Click + Add Rule.  Add a rule name. e.g. "Sacramento Unified Users"
-5. Tables: Select the datasets you want to secure.  For this implementation, select the three basic views  - vw_student, vw_staff, vw_VacancyData - as well as the dynamic data sets - RetentionOverTimeByDimension, RetentionOverTimeByDimension-District, RetentionSummaryByDimension, RetentionSummaryByDimension-District.
-6. Roles: Select the District role previously added.
-7. Group Key:  This can be optionally used to aggregate several rules for an additional grouping layer.  It can be left blank for this implementation. 
-8. Clause:  Add the SQL expression that will be added into the WHERE clause for specified data sets.  Dashboard will be limited to rows for which this clause returns TRUE.  Use the current_user_email() MACRO get the active user's email address to drive data access. It is important that this statement matches the District name that is stored in the data set.  In the example below, the SQL statement checks the domain of the user email and returns the appropriate district name.
+
+
+## Step 3:  Add new Row Level Security Role
+1. Go to Settings -> Row Level Security.
+2. Click + Add Rule.  Add a rule name. e.g. "Sacramento Unified Users"
+3. Tables: Select the datasets you want to secure.  For this implementation, select the three basic views  - vw_student, vw_staff, vw_VacancyData - as well as the dynamic data sets - RetentionOverTimeByDimension, RetentionOverTimeByDimension-District, RetentionSummaryByDimension, RetentionSummaryByDimension-District.
+4. Roles: Select the District role previously added.
+5. Group Key:  This can be optionally used to aggregate several rules for an additional grouping layer.  It can be left blank for this implementation. 
+6. Clause:  Add the SQL expression that will be added into the WHERE clause for specified data sets.  Dashboard will be limited to rows for which this clause returns TRUE.  Use the current_user_email() MACRO get the active user's email address to drive data access. It is important that this statement matches the District name that is stored in the data set.  In the example below, the SQL statement checks the domain of the user email and returns the appropriate district name.
 SQL
 ~~~
 CASE 
@@ -31,4 +35,3 @@ CASE
 END = District
 ~~~
 Note: Single quotes are crucial around the Jinja tag.  Be sure to replace sample domains with the actual domains used by each district.
-~~~
