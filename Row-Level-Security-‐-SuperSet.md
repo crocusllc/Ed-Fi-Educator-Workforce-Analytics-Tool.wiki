@@ -25,6 +25,10 @@ Instructions:
 8. Clause:  Add the SQL expression that will be added into the WHERE clause for specified data sets.  Dashboard will be limited to rows for which this clause returns TRUE.  Use the current_user_email() MACRO get the active user's email address to drive data access. It is important that this statement matches the District name that is stored in the data set.  In the example below, the SQL statement checks the domain of the user email and returns the appropriate district name.
 SQL
 ~~~
-email_column = '{{ current_user_email() }}'
-Note: Single quotes are crucial around the Jinja tag.
+CASE 
+  WHEN SUBSTRING('{{ current_user_email() }}', CHARINDEX('@', '{{ current_user_email() }}') + 1, LEN('{{ current_user_email() }}')) = crocusllc.com THEN 'Sacramento City Unified School District'
+  WHEN  SUBSTRING('{{ current_user_email() }}', CHARINDEX('@', '{{ current_user_email() }}') + 1, LEN('{{ current_user_email() }}')) = edfi.org THEN 'Elk Grove Unified'
+END = District
+~~~
+Note: Single quotes are crucial around the Jinja tag.  Be sure to replace sample domains with the actual domains used by each district.
 ~~~
