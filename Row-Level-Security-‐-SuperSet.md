@@ -35,3 +35,11 @@ CASE
 END = District
 ~~~
 Note: Single quotes are crucial around the Jinja tag.  Be sure to replace sample domains with the actual domains used by each district.
+
+## If Role information is Maintained by Identity Provider - such as Microsoft SSO
+In the case where role information such as district membership or specific role must be stored by the identity provider, RLS implementation becomes more complex, because Superset's default SSO behavior only syncs basic info (User, Email).  To get custom claims (like department or groups) from the Microsoft token into your RLS, you must "intercept" the login process using a Custom Security Manager.
+
+At a high level, these are the steps that will need to be taken:
+1. Create a Custom Security Manager Create a file named custom_sso_security_manager.py in your PYTHONPATH (same folder as superset_config.py).
+2. Register the Jinja Context Processor Now, you need to tell Superset how to read that session variable inside an SQL query. Edit your superset_config.py
+3. Implement the Advanced RLS Rule Now you can use your custom macro in the RLS UI.
