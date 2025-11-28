@@ -1,0 +1,30 @@
+# Implementing Row Level Security using SuperSet
+SuperSet supports Row Level Security out of the box by leveraging [Jinja Templating](https://superset.apache.org/docs/configuration/sql-templating), the same plugin framework that enables dynamic dashboard dataset manipulation.  The following instructions show how to set up row level security based on assigned user role and email address of the user.  More advanced SSO integration that leverage attributes, such as Department or District maintained by the Identity provider, is not included.
+
+## Step 1:  Set Up Jinja config files in Superset
+Before implementing any RLS, you must enable Jinja templating in your `superset_config.py`. It is not enabled by default for security reasons.
+
+~~~
+superset_config.py
+
+FEATURE_FLAGS = {
+    "ENABLE_TEMPLATE_PROCESSING": True,
+    "ROW_LEVEL_SECURITY": True
+}
+~~~
+## Step 2:  Define Row Level Security through the SuperSet Settings editor.
+For the EW Dashboards, there are two basic roles envision.  County - can see all data, and District - can only see data for their district.  Row level security will only apply to the District role.  
+Instructions:
+1. Go to Settings -> List Roles, add a new role called District.
+2. Go to Settings -> List Users, ensure that all district level users are added to only this role.  
+3. Go to Settings -> Row Level Security.
+4. Click + Add Rule.  Add a rule name. e.g. "Sacramento Unified Users"
+5. Tables: Select the datasets you want to secure.  For this implementation, select the three basic views  - vw_student, vw_staff, vw_VacancyData - as well as the dynamic data sets - RetentionOverTimeByDimension, RetentionOverTimeByDimension-District, RetentionSummaryByDimension, RetentionSummaryByDimension-District.
+6. Roles: Select the District role previously added.
+7. Group Key:  This can be optionally used to aggregate several rules for an additional grouping layer.  It can be left blank for this implementation. 
+8. Clause:  Add the SQL expression that will be added into the WHERE clause for specified data sets.  Dashboard will be limited to rows for which this clause returns TRUE.  Use the current_user_email() MACRO get the active user's email address to drive data access. It is important that this statement matches the District name that is stored in the data set.  In the example below, the SQL statement checks the domain of the user email and returns the appropriate district name.
+SQL
+~~~
+email_column = '{{ current_user_email() }}'
+Note: Single quotes are crucial around the Jinja tag.
+~~~
