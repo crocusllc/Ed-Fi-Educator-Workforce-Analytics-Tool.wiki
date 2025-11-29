@@ -1,12 +1,10 @@
 # Implementing Row Level Security using SuperSet
-SuperSet supports Row Level Security out of the box by leveraging [Jinja Templating](https://superset.apache.org/docs/configuration/sql-templating), the same plugin framework that enables dynamic dashboard dataset manipulation.  The following instructions show how to set up row level security based on assigned user role and email address of the user.  More advanced SSO integration that leverage attributes, such as Department or District maintained by the Identity provider, is not included.
+SuperSet supports Row Level Security out of the box by leveraging [Jinja Templating](https://superset.apache.org/docs/configuration/sql-templating), the same plugin framework that enables dynamic dashboard dataset manipulation.  The following instructions show how to set up row level security based on assigned user role and email address of the user.  More advanced SSO integration that leverage attributes, such as Department or District maintained by the Identity provider, is briefly outlined as an alternative approach.
 
-## Step 1:  Set Up Jinja config files in Superset
+## Step 1:  Set Up Jinja Config Files in Superset
 Before implementing any RLS, you must enable Jinja templating in your `superset_config.py`. It is not enabled by default for security reasons.
 
 ~~~
-superset_config.py
-
 FEATURE_FLAGS = {
     "ENABLE_TEMPLATE_PROCESSING": True,
     "ROW_LEVEL_SECURITY": True
