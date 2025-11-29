@@ -41,3 +41,15 @@ At a high level, these are the steps that will need to be taken:
 1. Create a Custom Security Manager Create a file named custom_sso_security_manager.py in your PYTHONPATH (same folder as superset_config.py).
 2. Register the Jinja Context Processor Now, you need to tell Superset how to read that session variable inside an SQL query. Edit your superset_config.py
 3. Implement the Advanced RLS Rule Now you can use your custom macro in the RLS UI.
+
+### Reference for Advanced SSO integration
+* [https://github.com/apache/superset/discussions/34542](https://github.com/apache/superset/discussions/34542)
+  * Discussion with examples of how to do the implementation
+* [https://superset.apache.org/docs/configuration/sql-templating/#adding-your-own-jinja-context)](https://superset.apache.org/docs/configuration/sql-templating/#adding-your-own-jinja-context)
+  * Documentation on how to set up Jinja templating
+* [https://superset.apache.org/docs/configuration/configuring-superset/#custom-security-manager](https://superset.apache.org/docs/configuration/configuring-superset/#custom-security-manager)
+  * How to configure the custom security manager
+* [https://flask.palletsprojects.com/en/stable/quickstart/#sessions](https://flask.palletsprojects.com/en/stable/quickstart/#sessions)
+  * This documentation is useful for understanding the session object limits and behavior in flask, needed to manage sessions.
+
+
