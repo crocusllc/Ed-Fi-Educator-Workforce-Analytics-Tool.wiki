@@ -1,7 +1,22 @@
-# Technical Specification: Dynamic Row Level Security Implementation
+# Simple Approach: Static Filters
+This approach relies on out of the box configuration of the Dashboards using the Manage Roles feature.  It is easy to set up, but not scalable for large numbers of users.  
 
-## 1. Overview and Architecture
-This document outlines the standard procedure for implementing Dynamic Row Level Security (RLS) in Power BI. This architecture leverages Microsoft Authentication (Entra ID/Azure AD) to filter data dynamically based on the authenticated user's identity.
+### In PowerBI Desktop
+1. Modeling tab => Manage Roles.
+2. Add one role for County and one role for each district represented in the data set
+3. The County role will have no filters applied as county users have access to all data.
+4. For each District Role, add a filter that sets the field LEAId equal to the ID for that district.  For example, the role name given to a District called Elk Grove Unified, would be "ElkGrove".  For that role, add a filter, where the value for Column is LEAId, condition is "Equals" and the in the Value field, enter the actual ID for Elk Grove Unified.  Add this filter for all three views:  vw_Staff, vw_Student, vw_VacancyData.  Repeat the process for all districts covered in the data set.
+5. Test the Roles by using Modelling Tab =>View As. Select the role you with to test and verify that only data for that district displays in the dashboard.
+6. Publish the file to the PowerBI desired workspace.
+
+### In PowerBI online.  
+1. Login to your PowerBI instance
+2. Go to Workspaces=>Your Workspace
+3. For the Semantic Model associated with your dashboard, open Security settings and manually add users to desired groups.  Those users will now have access only to assigned data.
+
+
+# Complex Approach: Dynamic Filters
+This section outlines the standard procedure for implementing Dynamic Row Level Security (RLS) in Power BI. This architecture leverages Microsoft Authentication (Entra ID/Azure AD) to filter data dynamically based on the authenticated user's identity.
 
 Instead of creating static roles for every data segment, use a single dynamic role. This role utilizes the `USERPRINCIPALNAME()` DAX function to filter a security bridge table, which then propagates filters to the model's fact tables.
 
@@ -11,8 +26,6 @@ To support dynamic filtering, incorporate a dedicated **Security Bridge Table** 
 
 ### The Security Table (`UserDistrictMapping`)
 This table links an authenticated user's email address to the specific data attributes (Districts) they are permitted to view.
-
-
 
 **Required Schema:**
 
@@ -25,16 +38,30 @@ This table links an authenticated user's email address to the specific data attr
 
 > **Note:** Establish a Many-to-Many relationship between users and districts (one user may manage multiple districts) by allowing multiple rows per `UserEmail`.
 
-## 3. Implementation Instructions
+Because data supporting the dashboards is brought into PowerBI using three flattened views, each with District data, an additional DistrictDimension table has to be used to pass through the dynamic filter.
+
+This table can be created using the following code:
+```
+DistrictDimension = DISTINCT(
+    UNION(
+        VALUES('vw_Staff'[LEAId]),
+        VALUES('vw_Student'[LEAId]),
+        VALUES('vw_VacancyData'[LEAId])
+    )
+)
+```
+
+## 3. Implementation Steps
 
 ### Step 1: Configure Relationships
 Proper relationship configuration ensures the security filter propagates correctly from the bridge table to the fact data.
 
-1.  Create a relationship between `UserDistrictMapping` (Security Table) and `DistrictDim` (Dimension Table) on the `DistrictID` column.
+1.  Create a relationship between `UserDistrictMapping` (Security Table) and `DistrictDimension` (Dimension Table) on the `DistrictID` column.  The relationship should be **many-to-one** (Many users to one district).
 2.  Set the **Cross-filter direction** to **Both**.
 3.  Check the option **Apply security filter in both directions**.
+4. Create relationships between the `DistrictDimension` table and each of the three views.  The relationship should be  **one-to-many** (One district to many facts about that district).
+5. Set the  **Cross-Filter direction** to **Single**.
 
-**Rationale:** The filter context originates in the `UserDistrictMapping` table and flows *up* to the `DistrictDim` table. From there, standard One-to-Many relationships propagate the filter *down* to the Fact tables.
 
 ### Step 2: Define the Security Role
 Define the RLS role within Power BI Desktop using DAX.
@@ -68,17 +95,6 @@ The following sequence details how the system processes a query when a user asso
 * **Authentication Method:** Microsoft Entra ID
 
 
-
-**Processing Sequence:**
-1.  **Authentication:** The Power BI Service resolves the user's UPN to `sarah@org.com`.
-2.  **Role Evaluation:** The `DynamicSecurity` role activates. The DAX engine evaluates `[UserEmail] = 'sarah@org.com'` against the `UserDistrictMapping` table.
-3.  **Bridge Filtering:** The `UserDistrictMapping` table filters down to rows containing `sarah@org.com`. Consequently, only the `DistrictID` for "North" remains visible.
-4.  **Propagation:**
-    * The filter propagates to the `DistrictDim` table (due to the "Both" directional setting).
-    * The `DistrictDim` table filters to "North".
-    * The `DistrictDim` table propagates this filter to the **Sales Fact Table**.
-5.  **Result:** The report visualizations calculate exclusively against records associated with the "North" district.
-
 ## 5. Service Deployment and Configuration
 
 Configuring the RLS logic within the `.pbix` file is the first step. Enforce the logic in the Power BI Service after publishing.
@@ -91,21 +107,7 @@ Configuring the RLS logic within the `.pbix` file is the first step. Enforce the
 
 **Logic:** Assigning a broad group ensures all users pass through the RLS logic. Users present in the Security Group but missing from the `UserDistrictMapping` table will view blank visuals, preserving data security.
 
-## 6. Troubleshooting RLS
-
-If users report access issues, consult the following common failure points.
-
-| Issue | Potential Cause | Resolution |
-| :--- | :--- | :--- |
-| **User sees no data (blank visuals)** | **Missing Mapping** | Verify the user's email exists in the `UserDistrictMapping` table. |
-| | **UPN Mismatch** | Check if the user's email in the database matches their UPN exactly. Aliases (e.g., `Tom@org.com` vs `Thomas@org.com`) will fail. |
-| | **Whitespace** | Ensure there is no trailing whitespace in the database email column. |
-| **User sees ALL data** | **Directional Filter** | The relationship between `UserDistrictMapping` and `DistrictDim` is likely set to "Single". Change it to "Both". |
-| | **Checkbox Missing** | In the relationship settings, ensure "Apply security filter in both directions" is checked. |
-| **Performance is slow** | **Bi-Directional Impact** | Enabling bi-directional filtering on high-cardinality tables can degrade performance. Ensure the `UserDistrictMapping` table is small and optimized. |
-| **"View As" works in Desktop but fails in Cloud** | **Function Difference** | Ensure the DAX uses `USERPRINCIPALNAME()`. If `USERNAME()` was used, it may work locally (returning domain\user) but fail in the cloud (returning email@domain). |
-
-## 7. Official References
+## 6. Official References
 
 For further reading and validation of these patterns, refer to the following Microsoft documentation.
 
