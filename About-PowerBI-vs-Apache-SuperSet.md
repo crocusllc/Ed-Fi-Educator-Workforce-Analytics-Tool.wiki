@@ -1,9 +1,7 @@
 <p align="center">
-<img src="https://drive.google.com/uc?export=view&id=1d45_ELZQbLQe8JWPKGMAQ_1tHMgElU-T" width="400px" align="center"> 
+<img src="https://drive.google.com/uc?export=view&id=1d45_ELZQbLQe8JWPKGMAQ_1tHMgElU-T" width="250px" align="center"> 
 <span> <strong>PowerBI</strong> vs. <strong>Superset</strong> </span>
-<img src="https://drive.google.com/uc?export=view&id=1RZZBNqTD1TjtM0XQrLZfXu-_tS1r40qv" width="400px" align="center"> 
-
-
+<img src="https://drive.google.com/uc?export=view&id=1RZZBNqTD1TjtM0XQrLZfXu-_tS1r40qv" width="250px" align="center"> 
 </p>
 
 ## Quick Comparison: Power BI vs. Superset
