@@ -1,5 +1,7 @@
 # Implementing Row Level Security using SuperSet
-SuperSet supports Row Level Security out of the box by leveraging [Jinja Templating](https://superset.apache.org/docs/configuration/sql-templating), the same plugin framework that enables dynamic dashboard dataset manipulation.  The following instructions show how to set up row level security based on assigned user role and email address of the user. There are two basic approaches:  Static Filtering and Dynamic Filtering, both of which rely on the user's email address.  More advanced SSO integration that leverage attributes, such as Department or District maintained by the Identity provider, is briefly outlined as an alternative approach, as it is much more complex and requires some custom development.
+SuperSet supports Row Level Security out of the box by leveraging [Jinja Templating](https://superset.apache.org/docs/configuration/sql-templating), the same plugin framework that enables dynamic dashboard dataset manipulation.  The following instructions show how to set up row level security based on assigned user role and email address of the user. 
+
+There are two basic approaches:  Static Filtering and Dynamic Filtering, both of which rely on the user's email address.  More advanced SSO integration that leverage attributes, such as Department or District maintained by the Identity provider, is briefly outlined as an alternative approach, as it is much more complex and requires some custom development.
 
 ## Static Filter Approach
 ### Step 1:  Set Up Jinja Config Files in Superset
