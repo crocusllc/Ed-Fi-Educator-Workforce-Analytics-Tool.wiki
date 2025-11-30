@@ -1,6 +1,3 @@
-<p align="center">
-<img src="https://drive.google.com/uc?export=view&id=1RZZBNqTD1TjtM0XQrLZfXu-_tS1r40qv" width="700px" align="center"> 
-</p>
 
 ## Welcome to the Ed-Fi Educator Workforce Use Case Tool wiki\!
 
