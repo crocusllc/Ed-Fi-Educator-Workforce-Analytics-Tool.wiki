@@ -41,9 +41,9 @@ Note: Single quotes are crucial around the Jinja tag.  Be sure to replace sample
 This is the more common approach when dealing with a significant number of dashboard users.  It handles row-level data access dynamically through a mapping table.
 
 ### Step 1: Create the Mapping Table
-Create a table in the same database where your analytical data lives. It is recommended that this table live in the same database that hosts view data.
+It is recommended that this table live in the same database that hosts view data.
 ```
-CREATE TABLE security.user_district_mapping (
+CREATE TABLE user_district_mapping (
     user_email VARCHAR(255),
     district_id VARCHAR(50),
     -- Critical for performance:
@@ -51,7 +51,7 @@ CREATE TABLE security.user_district_mapping (
 );
 
 -- Example Data
-INSERT INTO security.user_district_mapping (user_email, district_id)
+INSERT INTO user_district_mapping (user_email, district_id)
 VALUES 
 ('john.doe@company.com', 'District_A'),
 ('john.doe@company.com', 'District_B'), -- User can have multiple rows
