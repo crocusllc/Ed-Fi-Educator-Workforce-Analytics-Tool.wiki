@@ -1,4 +1,4 @@
-# Simple Approach: Static Filters
+# Static Filter Approach
 This approach relies on out of the box configuration of the Dashboards using the Manage Roles feature.  It is easy to set up, but not scalable for large numbers of users.  
 
 ### In PowerBI Desktop
@@ -15,12 +15,12 @@ This approach relies on out of the box configuration of the Dashboards using the
 3. For the Semantic Model associated with your dashboard, open Security settings and manually add users to desired groups.  Those users will now have access only to assigned data.
 
 
-# Complex Approach: Dynamic Filters
-This section outlines the standard procedure for implementing Dynamic Row Level Security (RLS) in Power BI. This architecture leverages Microsoft Authentication (Entra ID/Azure AD) to filter data dynamically based on the authenticated user's identity.
+# Dynamic filter Approach
+This section outlines the standard procedure for implementing dynamic Row Level Security (RLS) in Power BI. This architecture leverages Microsoft Authentication (Entra ID/Azure AD) to filter data dynamically based on the authenticated user's identity.
 
-Instead of creating static roles for every data segment, use a single dynamic role. This role utilizes the `USERPRINCIPALNAME()` DAX function to filter a security bridge table, which then propagates filters to the model's fact tables.
+Instead of creating static roles for every data segment, use a single dynamic role. This role utilizes the `USERPRINCIPALNAME()` DAX function to filter a security bridge table, which then propagates filters to the views through an intermediary district table.
 
-## 2. Data Model Requirements
+## Data Model Overview
 
 To support dynamic filtering, incorporate a dedicated **Security Bridge Table** into the semantic model.
 
@@ -40,7 +40,7 @@ This table links an authenticated user's email address to the specific data attr
 
 Because data supporting the dashboards is brought into PowerBI using three flattened views, each with District data, an additional DistrictDimension table has to be used to pass through the dynamic filter.
 
-This table can be created using the following code:
+This table is created using the following code:
 ```
 DistrictDimension = DISTINCT(
     UNION(
@@ -51,10 +51,10 @@ DistrictDimension = DISTINCT(
 )
 ```
 
-## 3. Implementation Steps
+## Implementation Steps
 
 ### Step 1: Configure Relationships
-Proper relationship configuration ensures the security filter propagates correctly from the bridge table to the fact data.
+Proper relationship configuration ensures the security filter propagates correctly from the bridge table to the district data.  Table relationships can be managed from Model View => Manage Relationships
 
 1.  Create a relationship between `UserDistrictMapping` (Security Table) and `DistrictDimension` (Dimension Table) on the `DistrictID` column.  The relationship should be **many-to-one** (Many users to one district).
 2.  Set the **Cross-filter direction** to **Both**.
