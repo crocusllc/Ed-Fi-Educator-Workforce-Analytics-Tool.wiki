@@ -36,7 +36,56 @@ END = District
 Note: Single quotes are crucial around the Jinja tag.  Be sure to replace sample domains with the actual domains used by each district.
 
 ## Dynamic Filter Approach
+This is the more common approach when dealing with a significant number of dashboard users.  It handles row-level data access dynamically through a mapping table.
 
+### Step 1: Create the Mapping Table
+Create a table in the same database where your analytical data lives. It is recommended that this table live in the same database that hosts view data.
+```
+CREATE TABLE security.user_district_mapping (
+    user_email VARCHAR(255),
+    district_id VARCHAR(50),
+    -- Critical for performance:
+    INDEX idx_user_email (user_email)
+);
+
+-- Example Data
+INSERT INTO security.user_district_mapping (user_email, district_id)
+VALUES 
+('john.doe@company.com', 'District_A'),
+('john.doe@company.com', 'District_B'), -- User can have multiple rows
+('jane.smith@company.com', 'District_A');
+```
+### Step 2: Define the RLS Rule in Superset
+1. Navigate to Settings -> Row Level Security.
+2. Click + Add Rule.
+3. Tables: Select your main dataset (e.g., sales_data).
+4. Clause: Enter the following SQL/Jinja snippet.
+
+```
+district_id IN (
+    SELECT district_id 
+    FROM user_district_mapping 
+    WHERE LOWER(user_email) = LOWER('{{ current_user_email() }}')
+)
+```
+**NOTE:**  Use of the LOWER function handles inconsistent capitalization from identity providers like Microsoft.
+
+### Step 3: Optionally define Superuser access
+If you have an Admin who needs to see all districts, the standard rule above will block them unless you add rows for them for every single district. Add a logic branch in your SQL. Create a role in Superset called Super_Viewer and assign it to admins. Then update the RLS clause:
+
+```
+(
+    -- If the user is a super admin, allow 1=1 (True)
+    'Super_Viewer' IN ( '{{ current_user_roles() | join("', '") }}' )
+    OR
+    --Otherwise, check the mapping table
+    district_id IN (
+        SELECT district_id 
+        FROM user_district_mapping 
+        WHERE LOWER(user_email) = LOWER('{{ current_user_email() }}')
+    )
+)
+```
 
 ## If Role information is Maintained by Identity Provider - such as Microsoft SSO
 In the case where role information such as district membership or specific role must be stored by the identity provider, RLS implementation becomes more complex, because Superset's default SSO behavior only syncs basic info (User, Email).  To get custom claims (like department or groups) from the Microsoft token into your RLS, you must "intercept" the login process using a Custom Security Manager.
