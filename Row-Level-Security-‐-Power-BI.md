@@ -16,7 +16,7 @@ This approach relies on out of the box configuration of the Dashboards using the
 
 
 # Dynamic filter Approach
-This section outlines the standard procedure for implementing dynamic Row Level Security (RLS) in Power BI. This architecture leverages Microsoft Authentication (Entra ID/Azure AD) to filter data dynamically based on the authenticated user's identity.
+This section outlines the standard procedure for implementing dynamic Row Level Security (RLS) in Power BI. This architecture leverages Microsoft Authentication (Entra ID/Azure AD) to filter data dynamically based on the authenticated user's identity.  Setup is more involved, but the burden of managing access for large numbers of users within PowerBI is alleviated.
 
 Instead of creating static roles for every data segment, use a single dynamic role. This role utilizes the `USERPRINCIPALNAME()` DAX function to filter a security bridge table, which then propagates filters to the views through an intermediary district table.
 
