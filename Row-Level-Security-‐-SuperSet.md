@@ -11,11 +11,11 @@ FEATURE_FLAGS = {
 }
 ~~~
 ## Step 2:  Create New Roles as required for Dashboards
-For the EW Dashboards, there are two basic roles envision.  County - can see all data, and District - can only see data for their district.  Row level security will only apply to the District role.  
+For the EW Dashboards, there are two basic roles envisioned.  County - can see all data, and District - can only see data for their district.  Row level security will only apply to the District role.  
 Instructions:
 1. Go to Settings -> List Roles, add a new role called District.
-2. Add all permissions required for basic usage.
-2. Go to Settings -> List Users, ensure that all district level users are added to only this role.  
+2. Go to Settings -> List Users, ensure that all district level users are added to only this role. 
+3. Add those users to the standard Gamma group as well.  For overview of out-of-the-box roles, see bottom of this tutorial. 
 
 
 ## Step 3:  Add new Row Level Security Role
@@ -24,7 +24,7 @@ Instructions:
 3. Tables: Select the datasets you want to secure.  For this implementation, select the three basic views  - vw_student, vw_staff, vw_VacancyData - as well as the dynamic data sets - RetentionOverTimeByDimension, RetentionOverTimeByDimension-District, RetentionSummaryByDimension, RetentionSummaryByDimension-District.
 4. Roles: Select the District role previously added.
 5. Group Key:  This can be optionally used to aggregate several rules for an additional grouping layer.  It can be left blank for this implementation. 
-6. Clause:  Add the SQL expression that will be added into the WHERE clause for specified data sets.  Dashboard will be limited to rows for which this clause returns TRUE.  Use the current_user_email() MACRO get the active user's email address to drive data access. It is important that this statement matches the District name that is stored in the data set.  In the example below, the SQL statement checks the domain of the user email and returns the appropriate district name.
+6. Clause:  Add the SQL expression that will be added into the WHERE clause for specified data sets.  Dashboard will be limited to rows for which this clause returns TRUE.  Use the current_user_email() MACRO gets the active user's email address to drive data access. It is important that this statement matches the District name that is stored in the data set.  In the example below, the SQL statement checks the domain of the user email and returns the appropriate district name.
 SQL
 ~~~
 CASE 
@@ -51,5 +51,23 @@ At a high level, these are the steps that will need to be taken:
   * How to configure the custom security manager
 * [https://flask.palletsprojects.com/en/stable/quickstart/#sessions](https://flask.palletsprojects.com/en/stable/quickstart/#sessions)
   * This documentation is useful for understanding the session object limits and behavior in flask, needed to manage sessions.
+
+## Overview of Superset Out-of-The Box roles
+
+* **Admin**
+    * **Description:** The "superuser" of the platform. Admins have unrestricted access to all features, data sources, and settings. They are the only users who can manage user accounts, assign roles, and alter permissions.
+    * **Audience:** System administrators, DevOps engineers, or the Head of Data Governance responsible for maintaining the Superset instance.
+
+* **Alpha**
+    * **Description:** The "creator" role. Alpha users have access to all data sources and can create, modify, and delete their own charts and dashboards. However, they cannot manage other users or grant access permissions.
+    * **Audience:** Power users, data analysts, and workspace leads who build and publish content for the rest of the organization.
+
+* **Gamma**
+    * **Description:** The "consumer" role. Gamma users have limited, read-only access. They can only view dashboards and charts backed by data sources they have been explicitly granted access to. They generally cannot browse the full catalog of data.
+    * **Audience:** Business executives, external clients, and general stakeholders who strictly need to view reports without editing them.
+
+* **sql_lab**
+    * **Description:** An additive role that grants access to the SQL Lab IDE. This allows a user to run raw SQL queries directly against the database. It is often assigned *in addition* to the Alpha or Gamma roles.
+    * **Audience:** Data scientists, engineers, and technical analysts who need to validate data or perform complex ad-hoc analysis using raw SQL.
 
 
