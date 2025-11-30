@@ -85,19 +85,9 @@ To grant specific administrators full visibility without explicit entries in the
 USERPRINCIPALNAME() = "admin@org.com"
 ```
 
-## 4. Execution Logic: The District Filter Scenario
+### Step 4. Service Deployment and Configuration
 
-The following sequence details how the system processes a query when a user associated with a specific District accesses the report.
-
-**Scenario Parameters:**
-* **User Identity:** `sarah@org.com`
-* **Associated Attribute:** District "North"
-* **Authentication Method:** Microsoft Entra ID
-
-
-## 5. Service Deployment and Configuration
-
-Configuring the RLS logic within the `.pbix` file is the first step. Enforce the logic in the Power BI Service after publishing.
+After configuring the RLS logic within the `.pbix` file, enforce the logic in the Power BI Service after publishing.
 
 1.  Publish the report to the designated Workspace.
 2.  Navigate to the **Dataset** (Semantic Model) security settings.
