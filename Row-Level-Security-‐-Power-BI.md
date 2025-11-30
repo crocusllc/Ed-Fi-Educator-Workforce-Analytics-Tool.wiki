@@ -97,7 +97,7 @@ After configuring the RLS logic within the `.pbix` file, enforce the logic in th
 
 **Logic:** Assigning a broad group ensures all users pass through the RLS logic. Users present in the Security Group but missing from the `UserDistrictMapping` table will view blank visuals, preserving data security.
 
-## 6. Official References
+## Official References
 
 For further reading and validation of these patterns, refer to the following Microsoft documentation.
 
