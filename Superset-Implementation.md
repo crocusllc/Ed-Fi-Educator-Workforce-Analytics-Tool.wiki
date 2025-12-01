@@ -162,7 +162,52 @@ docker compose -f docker-compose-non-dev.yml exec superset superset db upgrade
 docker compose -f docker-compose-non-dev.yml exec superset superset init
 ```
 
-   
+### **5.0 Configure Superset Inside Docker**
+Inside your terminal run ```sudo docker exec -it {CONTAINER NAME} bash``` to enter the container.
+After you are in the container, create or open ```superset_config.py``` 
+
+```
+SECRET_KEY = 'USER CREATED SECRET KEY'
+SQLALCHEMY_DATABASE_URI = 'postgresql://{USER}:{PASSWORD}@{SUPERSET METADATABASE URI}'
+
+# Enabling for certs
+ENABLE_PROXY_FIX = True
+ENABLE_CORS_HEADERS  = True
+ 
+TALISMAN_ENABLED = False #Required False for custom JS
+HTML_SANITIZATION = False
+HTML_SANITIZATION_SCHEMA_EXTENSIONS = {
+    "attributes": {
+        "*": ["style", "className"],  # Allow style and className on all tags
+    },
+    "tagNames": ["style"],  # Allow the <style> tag
+}
+
+FEATURE_FLAGS = {
+    "SSH_TUNNELING": True,
+    "AUTH_ROLE_PUBLIC": True,
+    "ENABLE_TEMPLATE_PROCESSING": True,
+    "GENERIC_CHART_AXES": True,
+    "ENABLE_JAVASCRIPT_CONTROLS": True,
+    "PREVENT_UNSAFE_DB_CONNECTIONS": False,
+    "HORIZONTAL_FILTER_BAR": True, 
+    "EMBEDDED_SUPERSET": True,
+}
+
+
+
+MAPBOX_API_KEY = 'MAPBOX PRODUCT KEY'
+
+EXTRA_CATEGORICAL_COLOR_SCHEMES = [
+    {
+        "id": 'edfi_colors_id',
+        "description": 'Ed-Fi Alliance Color Palette',
+        "label": 'Ed-Fi Colors',
+        "colors":  ["#02215D","#1280E5","#3EC1A2","#2EBDD0","#1B00BD","#902687","#E23A77","#FF6726"]
+}
+]
+```      
+
 
 ---
 
@@ -193,7 +238,7 @@ docker compose -f docker-compose-non-dev.yml exec superset superset init
 
 ---
 
-### **7.0 Verification & Troubleshooting**
+### **8.0 Verification & Troubleshooting**
 
 If the **"Test Connection"** fails, follow this diagnostic procedure *from the Superset EC2 instance's terminal*:
 
