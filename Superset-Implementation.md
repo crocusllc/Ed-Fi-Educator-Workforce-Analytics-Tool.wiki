@@ -2,7 +2,7 @@ _Apache Superset is an open source Business Intelligence tool that allows instit
 
 ### **1.0 Overview**
 
-This document details the architecture and deployment steps for instantiating an Apache Superset instance on an Amazon EC2 (Linux) host using Docker. The primary architectural requirement is to co-locate this instance within the same AWS VPC as an existing Windows VM running an MSSQL server (hosting an Ed-Fi ODS).
+This document details the architecture and deployment steps for instantiating an Apache Superset instance on an Amazon EC2 (Linux) host using Docker. The primary architectural requirement is to associate this instance within the same AWS VPC as an existing Windows VM running an MSSQL server (hosting an Ed-Fi ODS).
 
 Connectivity will be established exclusively over the private network, using the MSSQL server's **Private IP address**. This design ensures low latency and a secure posture, as database traffic does not traverse the public internet.
 
