@@ -162,7 +162,7 @@ docker compose -f docker-compose-non-dev.yml exec superset superset db upgrade
 docker compose -f docker-compose-non-dev.yml exec superset superset init
 ```
 
-### **5.0 Configure Superset Inside Docker**
+#### ** Configure Superset Inside Docker**
 Inside your terminal run ```sudo docker exec -it {CONTAINER NAME} bash``` to enter the container.
 After you are in the container, create or open ```superset_config.py``` 
 
