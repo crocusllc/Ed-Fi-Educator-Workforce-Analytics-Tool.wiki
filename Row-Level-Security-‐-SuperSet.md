@@ -1,3 +1,5 @@
+_**Integrating PowerBI dashboards with a specific security framework is implementation specific.  Details and implementation steps will depend largely on requirements of the identity provider being used.  The approaches below provide a generic guide on how security needs can be handled.**_
+
 # Implementing Row Level Security using SuperSet
 SuperSet supports Row Level Security out of the box by leveraging [Jinja Templating](https://superset.apache.org/docs/configuration/sql-templating), the same plugin framework that enables dynamic dashboard dataset manipulation.  The following instructions show how to set up row level security based on assigned user role and email address of the user. 
 
