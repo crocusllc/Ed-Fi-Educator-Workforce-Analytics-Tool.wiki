@@ -1,3 +1,4 @@
+<i>The Educator Workforce dashboards are being made available for both PowerBI and Superset.  This page provides a brief overview for implementers needing to decide between the two.</i>
 <p align="center">
 <img src="https://drive.google.com/uc?export=view&id=1d45_ELZQbLQe8JWPKGMAQ_1tHMgElU-T" width="250px" align="center"> 
 <span> <strong>PowerBI</strong> vs. <strong>Superset</strong> </span>
