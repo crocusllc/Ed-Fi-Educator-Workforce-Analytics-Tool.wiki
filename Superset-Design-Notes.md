@@ -14,9 +14,9 @@ Superset automatically applies selected color scheme to chart series at time of 
 *Replace series names and colors with desired ones.  **Note:  Hard coding colors will result in unexpected behavior if series data changes.  Use with caution.**
 
 ### Series on Horizontal Axes
-
+Unlike PowerBI, Superset requires that every bar chart has a primary axis defined.  Further, the column used for the primary axis cannot be the same as the column used in the dimension (to break series out by color).  This means that bar charts can only be monochrome.  To achieve a bar chart broken out by color, create a calculated column that has a different name as the primary axis column but has value of the primary dimension column.  This is essentially a duplicate column, which can be used to achieve the goal.
 
 ### Representing Percentages in Bar charts
-
+In Superset, bar charts by default are set up to show amount, not percentage.  Percentage breakdown can only be achieved by sticking to the monochrome bar chart.
 
 
