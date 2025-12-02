@@ -1,7 +1,7 @@
 SuperSet is a web based data visualization framework with a focus on performance rather than design.  As such, it does not contain the same ability, out of the box, to create custom layouts in the same way that the PowerBI dashboard builder enables.  As an open source project, Superset can of course be completely customized. However, this page considers design considerations/limitations for implementing superset "as is".
 
 ### Known Bug:  Color Scheme Application
-Superset automatically applies selected color scheme to chart series at time of dashboard load.  This usually works very well.  However, color schemes sometimes apply the same color multiple times within a chart.  The bug is documented [here](https://github.com/apache/superset/issues/26437)and [here](https://github.com/apache/superset/issues/33115).  It is possible to work around this by hard coding colors for specific series under Advanced Settings.  `Edit Dashboard => Edit Properties => Advanced`.  Add desired colors to the JSON string as follows:
+Superset automatically applies selected color scheme to chart series at time of dashboard load.  This usually works very well.  However, color schemes sometimes apply the same color multiple times within a chart.  The bug is documented [here](https://github.com/apache/superset/issues/26437) and [here](https://github.com/apache/superset/issues/33115).  It is possible to work around this by hard coding colors for specific series under Advanced Settings.  `Edit Dashboard => Edit Properties => Advanced`.  Add desired colors to the JSON string as follows:
 ```
 "label_colors": {
     "Asian": "#FF6726",
