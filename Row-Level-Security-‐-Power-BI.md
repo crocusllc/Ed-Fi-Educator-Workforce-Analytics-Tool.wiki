@@ -1,3 +1,4 @@
+_**Integrating PowerBI dashboards with a specific security framework is implementation specific.  Details and implementation steps will depend largely on requirements of the identity provider being used.  The approaches below provide a generic guide on how security needs can be handled.**_
 # Static Filter Approach
 This approach relies on out of the box configuration of the Dashboards using the Manage Roles feature.  It is easy to set up, but not scalable for large numbers of users.  
 
